@@ -1,66 +1,86 @@
-# 🚀 StaffManager | Robust REST API for Organizational Management
+# StaffManager | REST API for Organizational Management
 
-![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=java)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.x-brightgreen?style=for-the-badge&logo=springboot)
+![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=java)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.3-brightgreen?style=for-the-badge&logo=springboot)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue?style=for-the-badge&logo=postgresql)
-![Docker](https://img.shields.io/badge/Docker-24.0-blue?style=for-the-badge&logo=docker)
+![Docker](https://img.shields.io/badge/Docker-Compose-blue?style=for-the-badge&logo=docker)
 
-**StaffManager** is a backend architecture laboratory designed to manage the complexity of organizational structures. This project serves as a technical environment for implementing professional design patterns, focusing on **referential integrity**, **layer decoupling**, and **clean persistence logic**.
+**StaffManager** is a REST API built with **Java 21** and **Spring Boot 3.4.3** to manage departments, employees, project assignments, and stateless **JWT** authentication.
+
+The project focuses on clear layer separation, explicit transactions, versioned Flyway migrations, and real PostgreSQL integration tests using Testcontainers.
 
 ---
 
 ## 🏗️ Architectural Decisions
 
-This project prioritizes a clean separation of concerns and robust dependency management:
+* **DTO & MapStruct Mapping:** Separation between JPA entities and DTOs using **MapStruct** (`EmployeeMapper`, `ProjectMapper`) to avoid exposing persistence models directly through the API.
+* **Constructor Injection:** Constructor-based dependency injection across services and controllers to keep dependencies explicit and simplify testing.
+* **Global Error Handling:** Centralized exception handling via `@RestControllerAdvice` (`GlobalExceptionHandler`) returning consistent `ErrorMessage` payloads for domain errors, missing resources, and validation failures (`server.error.include-stacktrace=never`).
+* **Stateless Security (JWT):** Authentication via `POST /auth/log-in`, BCrypt password hashing, and token validation via `JwtTokenValidator` in a stateless Spring Security 6 configuration.
 
-* **Pattern Decoupling (DTO):** Strict separation between JPA persistence entities and Data Transfer Objects (DTO) to prevent domain leakage into the API layer.
-* **Constructor Injection:** Use of constructor-based dependency injection to ensure service immutability and improve testability, moving away from field-level `@Autowired`.
-* **Global Error Handling:** Centralized exception management via `@RestControllerAdvice`, ensuring that the API provides semantic, consistent, and controlled HTTP responses.
+## 🔗 Persistence & Domain Rules
 
-## 🔗 Advanced Persistence Management
-
-The technical core of the system focuses on the orchestration of complex data relationships:
-
-* **Defensive Entity Logic:** Implementation of internal helper methods (e.g., `addProject`) within entities to maintain synchronization in `@ManyToMany` bidirectional relationships.
-* **Soft Delete Engine:** Logical deletion management via the `isActive` state flag. This preserves data for **auditing purposes** while keeping the active dataset clean for standard operations.
-* **Atomic Operations:** Strategic use of `@Transactional` at the service layer to guarantee data consistency during multi-entity updates.
+* **Schema Validation & Flyway:** Schema managed with `V1__create_initial_schema.sql` and `spring.jpa.hibernate.ddl-auto=validate`, with `spring.jpa.open-in-view=false`.
+* **Defensive Entity Helpers:** Entity helper methods (such as `addProject`) to keep bidirectional relationships between employees and projects synchronized.
+* **Soft Delete:** Logical deletion via active state flags (`isactive` in the database schema / `isActive` on entities) and controlled disassociation when deactivating departments or reassigning employees.
+* **Transactional Business Rules:** Active-entity validation and a **maximum of 3 projects per employee** enforced within `@Transactional` service operations.
 
 ## 🛠️ Tech Stack
 
 | Component | Technology |
 | :--- | :--- |
-| **Runtime** | Java 17 (Amazon Corretto) |
-| **Framework** | Spring Boot 3.4.x |
-| **Persistence** | Spring Data JPA / Hibernate |
-| **Database** | PostgreSQL 15 |
-| **Documentation** | OpenAPI 3 (Swagger UI) |
-| **Infra** | Docker & Docker Compose |
-
-## 🗺️ Technical Evolution
-
-This project follows a continuous improvement path. Current development focuses:
-
-- [ ] **MapStruct Integration:** Transitioning from manual mappers to automated code generation to eliminate boilerplate.
-- [ ] **Advanced Domain Validation:** Implementing strict business rules within the service layer (e.g., workload limits and status-based assignments).
-- [ ] **Security Layer:** Integrating Spring Security 6 with JWT for Role-Based Access Control (RBAC).
-- [ ] **Performance Tuning:** Solving N+1 query issues through the implementation of `EntityGraphs` and specialized JPQL fetching.
+| **Runtime** | Java 21 (Eclipse Temurin 21.0.2) |
+| **Framework** | Spring Boot 3.4.3, Spring Security 6, JJWT 0.12.6 |
+| **Persistence & Migrations** | Spring Data JPA / Hibernate 6.6, Flyway 10.20, PostgreSQL 15 |
+| **Mapping & Docs** | MapStruct 1.6.3, SpringDoc OpenAPI 2.8.5 (Swagger UI) |
+| **Testing & Infra** | JUnit 5, Mockito, Testcontainers 1.20.5, Docker Compose / OrbStack, Maven (`./mvnw`) |
 
 ## ⚙️ Installation & Setup
 
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/aguspq/StaffManager.git](https://github.com/aguspq/StaffManager.git)
-    ```
-2.  **Spin up infrastructure (Database):**
-    ```bash
-    docker-compose up -d
-    ```
-3.  **Run the application:**
-    ```bash
-    mvn spring-boot:run
-    ```
-4.  **Explore the API:**
-    Access `http://localhost:8080/swagger-ui/index.html` once the server is running.
+1. **Clone the repository:**
+
+```bash
+git clone [https://github.com/aguspq/StaffManager.git](https://github.com/aguspq/StaffManager.git)
+cd StaffManager
+```
+
+2. **Configure environment variables:**
+Create a .env file in the project root (the default active profile is dev and loads optional:file:.env[.properties]):
+```
+   DB_URL=jdbc:postgresql://localhost:5432/employeeAPC2425
+   DB_USER=postgres
+   DB_PASSWORD=postgre
+   JWT_SECRET_KEY=tu_clave_secreta_jwt_muy_larga_y_segura
+   SPRING_PROFILES_ACTIVE=dev
+```
+3. **Start the database (PostgreSQL 15):**
+
+```   docker compose up -d```
+
+4. **Run the application:**
+
+```   ./mvnw spring-boot:run```
+
+5. **Explore the API:**
+Open http://localhost:8080/swagger-ui once the server is up.
+
+> **Authentication note:** `V1__create_initial_schema.sql` creates empty tables with no seed data. To authenticate via `POST /auth/log-in`, first insert a role in `roles`, a user in `users` with a BCrypt-encoded password, and the corresponding entry in `users_roles`.
+
+## 🧪 Running Tests
+
+Includes unit tests, web-layer tests (@WebMvcTest), and Testcontainers integration tests (AbstractIntegrationTest):
+
+   ```./mvnw test ```
+
+## 🗺️ Roadmap
+
+- [x] **DTO Mapping with MapStruct** (`EmployeeMapper`, `ProjectMapper`)
+- [x] **Spring Security 6 + JWT** (`POST /auth/log-in`, `JwtTokenValidator` filter)
+- [x] **Domain & Transactional Rules** (soft delete, max 3 projects per employee, and active-entity checks)
+- [x] **Base Integration Tests** (`ApplicationTests`, `DepartmentIntegrationTest` with Testcontainers)
+- [ ] **Project Integration Tests** (`ProjectIntegrationTest` covering project limits and inactive entities)
+- [ ] **Query Audit (N+1)** (inspect paginated queries with associations and optimize with `@EntityGraph` / `JOIN FETCH`)
+- [ ] **Packaging & CI** (multi-stage `Dockerfile`, full `docker-compose` setup and GitHub Actions pipeline)
 
 ---
-*Developed with a focus on **SOLID** principles, **Clean Code**, and professional engineering standards.*
+*Focus on **SOLID**, **Clean Code**, explicit transactions, and reproducible tests.*
