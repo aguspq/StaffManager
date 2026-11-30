@@ -45,21 +45,21 @@ cd StaffManager
 ```
 
 2. **Configure environment variables:**
-Create a .env file in the project root (the default active profile is dev and loads optional:file:.env[.properties]):
+Create a .env file in the project root (the default active profile is dev and loads optional:file:.env[.properties]; JWT_SECRET_KEY must be at least 32 characters long for HS256):
 ```
    DB_URL=jdbc:postgresql://localhost:5432/employeeAPC2425
    DB_USER=postgres
    DB_PASSWORD=postgre
-   JWT_SECRET_KEY=tu_clave_secreta_jwt_muy_larga_y_segura
+   JWT_SECRET_KEY=replace_this_with_a_long_and_secure_jwt_secret_key
    SPRING_PROFILES_ACTIVE=dev
 ```
 3. **Start the database (PostgreSQL 15):**
 
-```   docker compose up -d```
+```docker compose up -d```
 
 4. **Run the application:**
 
-```   ./mvnw spring-boot:run```
+```./mvnw spring-boot:run```
 
 5. **Explore the API:**
 Open http://localhost:8080/swagger-ui once the server is up.
