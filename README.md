@@ -66,6 +66,44 @@ Open http://localhost:8080/swagger-ui once the server is up.
 
 > **Authentication note:** `V1__create_initial_schema.sql` creates empty tables with no seed data. To authenticate via `POST /auth/log-in`, first insert a role in `roles`, a user in `users` with a BCrypt-encoded password, and the corresponding entry in `users_roles`.
 
+## Endpoints
+
+### Authentication
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `POST` | `/auth/log-in` | Authenticates credentials (`AuthLoginRequest`) and returns a JWT (`AuthResponse`). |
+
+### Departments (`/api-rest/dept`)
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api-rest/dept` | Lists paginated departments (default page size: `5`). |
+| `GET` | `/api-rest/dept/{id}` | Gets a department by ID. |
+| `POST` | `/api-rest/dept` | Creates a new department. |
+| `PUT` | `/api-rest/dept/{id}` | Updates a department by ID. |
+| `DELETE` | `/api-rest/dept/{id}` | Soft-deletes a department. |
+
+### Employees (`/api-rest/employees`)
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api-rest/employees` | Lists paginated employees (default page size: `5`). |
+| `GET` | `/api-rest/employees/{id}` | Gets an employee by ID. |
+| `GET` | `/api-rest/employees/unassigned` | Lists employees without an assigned project. |
+| `POST` | `/api-rest/employees` | Creates a new employee. |
+| `PUT` | `/api-rest/employees/{id}` | Updates an employee by ID. |
+| `PATCH` | `/api-rest/employees/{id}/dept/{deptNo}` | Reassigns an employee to a department. |
+| `PATCH` | `/api-rest/employees/{idEmpl}/project/{projId}` | Associates an employee with a project. |
+| `DELETE` | `/api-rest/employees/{id}` | Soft-deletes an employee. |
+
+### Projects (`/api-rest/projects`)
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api-rest/projects` | Lists paginated projects (default page size: `5`). |
+| `GET` | `/api-rest/projects/{id}` | Gets a project by ID. |
+| `POST` | `/api-rest/projects` | Creates a new project. |
+| `PUT` | `/api-rest/projects/{id}` | Updates a project by ID. |
+| `PATCH` | `/api-rest/projects/{id}` | Soft-deletes a project (`isActive = false`). |
+| `PATCH` | `/api-rest/projects/{projectId}/employees/{employeeId}` | Assigns a project to an employee. |
+
 ## 🧪 Running Tests
 
 Includes unit tests, web-layer tests (@WebMvcTest), and Testcontainers integration tests (AbstractIntegrationTest):
