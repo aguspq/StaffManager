@@ -6,6 +6,7 @@ import com.agus.springboot.exceptions.ResourceNotFoundException;
 import com.agus.springboot.model.dao.IDeptDAO;
 import com.agus.springboot.model.entities.DeptEntity;
 import com.agus.springboot.model.entities.EmployeeEntity;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
@@ -79,6 +80,7 @@ public class DepartmentService {
         return convertEntityToDTO(saved);
     }
 
+    @Transactional
     public void deleteDept(int id){
         DeptEntity dept = deptDAO.findById(id)
                 .filter(DeptEntity::getIsActive)

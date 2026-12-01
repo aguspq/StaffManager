@@ -21,11 +21,9 @@ import org.springframework.security.web.authentication.www.BasicAuthenticationFi
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    private final JwtUtils jwtUtils;
     private final JwtTokenValidator jwtTokenValidator;
 
-    public SecurityConfig(JwtUtils jwtUtils, JwtTokenValidator jwtTokenValidator) {
-        this.jwtUtils = jwtUtils;
+    public SecurityConfig(JwtTokenValidator jwtTokenValidator) {
         this.jwtTokenValidator = jwtTokenValidator;
     }
 

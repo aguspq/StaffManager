@@ -30,7 +30,7 @@ public class UserEntity {
     @Column(name = "credential_no_expired")
     private boolean credentialNoExpired = true;
 
-    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "users_roles",
             joinColumns = @JoinColumn(name = "user_id"),

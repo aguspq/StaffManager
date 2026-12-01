@@ -21,8 +21,11 @@ import java.util.List;
 @RequestMapping("api-rest/dept")
 @Tag(name = "Department Management", description = "Administrative operations for company departments and locations.")
 public class DepartmentController {
-    @Autowired
-    private DepartmentService deptService;
+    private final DepartmentService deptService;
+
+    public DepartmentController(DepartmentService deptService){
+        this.deptService = deptService;
+    }
 
     @Operation(summary = "List all departments", description = "Retrieves a paginated list of all company departments.")
     @GetMapping
@@ -55,7 +58,7 @@ public class DepartmentController {
         return ResponseEntity.ok().body(dept);
     }
 
-    @Operation(summary = "Delete department", description = "Hard delete: Removes the department record from the database.")
+    @Operation(summary = "Delete department", description = "Soft delete: Removes the department record from the database.")
     @DeleteMapping ("/{id}")
     public ResponseEntity<Void> deleteDept(@PathVariable(value = "id") int id){
         deptService.deleteDept(id);
