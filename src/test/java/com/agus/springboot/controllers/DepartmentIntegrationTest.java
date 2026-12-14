@@ -135,7 +135,6 @@ class DepartmentIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void shouldDeleteDepartment() throws Exception{
-        int idToDelete = 1;
         AuthResponse authResponseToken = obtainJtwToken();
 
         DeptEntity deptEntity = new DeptEntity();

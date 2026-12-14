@@ -40,7 +40,7 @@ public class DepartmentServiceTest {
         // Arrange
         Pageable pageable = PageRequest.of(0, 10);
 
-        DeptEntity activeDept = new DeptEntity(1, "IT", "Madrid", true);
+        DeptEntity activeDept = new DeptEntity("IT", "Madrid", true);
         List<DeptEntity> entityList = List.of(activeDept);
         Page<DeptEntity> entityPage = new PageImpl<>(entityList, pageable, entityList.size());
 
@@ -64,7 +64,7 @@ public class DepartmentServiceTest {
 
         DeptEntity dbDept = new DeptEntity();
         dbDept.setDeptno(idDept);
-        dbDept.setDname("IT");
+        dbDept.setName("IT");
         dbDept.setIsActive(true);
 
         Mockito.when(deptDAO.findById(idDept)).thenReturn(Optional.of(dbDept));
@@ -102,7 +102,7 @@ public class DepartmentServiceTest {
 
         DeptEntity dbDept = new DeptEntity();
         dbDept.setDeptno(idDept);
-        dbDept.setDname("IT");
+        dbDept.setName("IT");
         dbDept.setIsActive(false);
 
         Mockito.when(deptDAO.findById(idDept)).thenReturn(Optional.of(dbDept));
@@ -123,7 +123,7 @@ public class DepartmentServiceTest {
 
         DeptEntity savedEntity = new DeptEntity();
         savedEntity.setDeptno(10);
-        savedEntity.setDname("IT");
+        savedEntity.setName("IT");
         savedEntity.setLoc("Madrid");
         savedEntity.setIsActive(true);
 
@@ -166,13 +166,13 @@ public class DepartmentServiceTest {
 
         DeptEntity oldDept = new DeptEntity();
         oldDept.setDeptno(idDept);
-        oldDept.setDname("Old name");
+        oldDept.setName("Old name");
         oldDept.setLoc("Old loc");
 
         DeptEntity savedDept = new DeptEntity();
         savedDept.setDeptno(idDept);
         savedDept.setIsActive(true);
-        savedDept.setDname("New name");
+        savedDept.setName("New name");
         savedDept.setLoc("New loc");
 
         Mockito.when(deptDAO.findById(idDept)).thenReturn(Optional.of(oldDept));

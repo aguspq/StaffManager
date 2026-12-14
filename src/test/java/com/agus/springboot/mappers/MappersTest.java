@@ -34,7 +34,7 @@ class MappersTest {
         // Given
         DeptEntity dept = new DeptEntity();
         dept.setDeptno(10);
-        dept.setDname("IT");
+        dept.setName("IT");
 
         EmployeeEntity entity = new EmployeeEntity();
         entity.setEmpno(1);
