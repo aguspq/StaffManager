@@ -1,26 +1,19 @@
 package com.agus.springboot.service;
 
 import com.agus.springboot.dto.EmployeesDTO;
-import com.agus.springboot.dto.ProjectDTO;
 import com.agus.springboot.exceptions.ResourceNotFoundException;
 import com.agus.springboot.mappers.EmployeeMapper;
-import com.agus.springboot.mappers.ProjectMapper;
 import com.agus.springboot.model.dao.IDeptDAO;
 import com.agus.springboot.model.dao.IEmployeeDAO;
 import com.agus.springboot.model.dao.IProjectDAO;
 import com.agus.springboot.model.entities.DeptEntity;
 import com.agus.springboot.model.entities.EmployeeEntity;
-import com.agus.springboot.model.entities.ProjectEntity;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
-
+@Transactional(readOnly = true)
 @Service
 public class EmployeeService {
     private final IEmployeeDAO employeeDAO;
@@ -35,6 +28,7 @@ public class EmployeeService {
         this.employeeMapper = employeeMapper;
     }
 
+    @Transactional
     public EmployeesDTO saveEmployee(EmployeesDTO dto) {
         // 1. Search department
         if(dto.getEmpno() != null)
@@ -52,20 +46,20 @@ public class EmployeeService {
         // 5. Return DTO
         return employeeMapper.toDto(employee);
     }
-
     public EmployeesDTO findEmployeeById(int id){
-        return employeeDAO.findById(id)
+        return employeeDAO.findWithDeptAndProjectsByEmpno(id)
                 .map(employeeMapper::toDto)
                 .orElseThrow(() -> new ResourceNotFoundException("Employee not found with ID: " + id));
     }
 
-
+    @Transactional
     public Page<EmployeesDTO> findAllEmployees(Pageable pageable) {
         return employeeDAO.findByActiveTrue(pageable)
                 .map(employeeMapper::toDto);
 
     }
 
+    @Transactional
     public void deleteUser(int id){
         EmployeeEntity employee = employeeDAO.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Employee with ID: " + id + " not found"));
@@ -75,6 +69,7 @@ public class EmployeeService {
         employeeDAO.save(employee);
     }
 
+    @Transactional
     public EmployeesDTO updateEmployee(int id, EmployeesDTO dtoUpdated){
         EmployeeEntity employee = employeeDAO.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Employee with ID: " + id + " not found"));
@@ -100,6 +95,7 @@ public class EmployeeService {
 
     }
 
+    @Transactional
     public EmployeesDTO reassignDeptToEmployee(int emplId, int deptno){
         EmployeeEntity employee = employeeDAO.findById(emplId)
                 .orElseThrow(() -> new ResourceNotFoundException("Employee with id" + emplId + " not found"));

@@ -17,8 +17,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("api-rest/projects")
 @Tag(name = "Project Management", description = "Operations for creating, editing, and deleting projects")
 public class ProjectController {
-    @Autowired
-    private ProjectService projectService;
+    private final ProjectService projectService;
+
+    public ProjectController(ProjectService projectService){
+        this.projectService = projectService;
+    }
 
     @Operation(summary = "Get project by Id", description = "Fetches a single project's data using their unique database ID")
     @GetMapping("/{id}")
@@ -35,7 +38,6 @@ public class ProjectController {
     @PostMapping // CREATE
     @Operation(summary = "Create new project", description = "Saves a project to the database and assigns it a unique ID.")
     public ResponseEntity<ProjectDTO> saveProject(@Valid @RequestBody ProjectDTO project){
-//        return ResponseEntity.ok(projectService.saveProject(project));
         return new ResponseEntity<>(projectService.saveProject(project), HttpStatus.CREATED);
 
     }
@@ -58,7 +60,7 @@ public class ProjectController {
             description = "Establishes a bidirectional relationship between an employee and a project. " +
             "It updates the join table 'employee_project' ensuring data consistency.")
     @PatchMapping("/{projectId}/employees/{employeeId}")
-    public ResponseEntity<?> assignProjectToEMployee(@PathVariable(value = "employeeId") int emplId,
+    public ResponseEntity<?> assignProjectToEmployee(@PathVariable(value = "employeeId") int emplId,
                                                      @PathVariable(value = "projectId") int projId){
         projectService.assignProjectToEmployee(emplId, projId);
         return ResponseEntity.noContent().build();

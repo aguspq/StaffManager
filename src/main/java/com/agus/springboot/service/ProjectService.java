@@ -8,8 +8,7 @@ import com.agus.springboot.model.dao.IEmployeeDAO;
 import com.agus.springboot.model.dao.IProjectDAO;
 import com.agus.springboot.model.entities.EmployeeEntity;
 import com.agus.springboot.model.entities.ProjectEntity;
-import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -33,16 +32,6 @@ public class ProjectService {
         return projectDAO.findByIsActiveTrue(pageable)
                 .map(projectMapper::toDto);
     }
-
-//    private ProjectDTO convertEntityToDTO(ProjectEntity project){
-//        ProjectDTO projectDTO = new ProjectDTO(
-//                project.getName(),
-//                project.getDescription()
-//        );
-//        projectDTO.setId(project.getId());
-//
-//        return  projectDTO;
-//    }
 
     public ProjectDTO saveProject(ProjectDTO projectDTO){
         // DTO --> entity + save() --> return DTO

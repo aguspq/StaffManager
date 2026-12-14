@@ -11,7 +11,7 @@ import org.mapstruct.Mapping;
 public interface EmployeeMapper {
     @Mapping(source = "ename", target = "name") // source --> parameter (EmployeeEntity)  || target --> return (EmployeesDTO)
     @Mapping(source = "dept.deptno", target = "deptNo")
-    @Mapping(source = "dept.dname", target = "deptName")
+    @Mapping(source = "dept.name", target = "deptName")
     @Mapping(source = "dept.loc", target = "deptLocation")
     @Mapping(source = "projects", target = "projectDTOSet")
     EmployeesDTO toDto(EmployeeEntity employee);

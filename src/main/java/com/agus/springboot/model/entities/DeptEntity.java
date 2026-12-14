@@ -14,7 +14,7 @@ public class DeptEntity {
     @Column(name = "deptno")
     private Integer deptno;
     @Column(name = "dname")
-    private String dname;
+    private String name;
     @Column(name = "loc")
     private String loc;
     @Column(name = "isactive")
@@ -27,9 +27,8 @@ public class DeptEntity {
 
     }
 
-    public DeptEntity(Integer deptno, String dname, String loc, boolean isActive) {
-        this.deptno = deptno;
-        this.dname = dname;
+    public DeptEntity(String name, String loc, Boolean isActive) {
+        this.name = name;
         this.loc = loc;
         this.isActive = isActive;
         this.employees = new HashSet<>();
@@ -44,12 +43,12 @@ public class DeptEntity {
         this.deptno = deptno;
     }
 
-    public String getDname() {
-        return dname;
+    public String getName() {
+        return name;
     }
 
-    public void setDname(String dname) {
-        this.dname = dname;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getLoc() {
@@ -80,11 +79,11 @@ public class DeptEntity {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof DeptEntity that)) return false;
-        return Objects.equals(getDeptno(), that.getDeptno()) && Objects.equals(getDname(), that.getDname()) && Objects.equals(getLoc(), that.getLoc());
+        return Objects.equals(getDeptno(), that.getDeptno()) && Objects.equals(getName(), that.getName()) && Objects.equals(getLoc(), that.getLoc());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getDeptno(), getDname(), getLoc());
+        return Objects.hash(getDeptno(), getName(), getLoc());
     }
 }

@@ -29,7 +29,7 @@ public class DepartmentService {
     private DepartmentDTO convertEntityToDTO (DeptEntity dept){
         DepartmentDTO dto = new DepartmentDTO();
         dto.setDeptNo(dept.getDeptno());
-        dto.setName(dept.getDname());
+        dto.setName(dept.getName());
         dto.setLocation(dept.getLoc());
 
         if(dept.getEmployees() != null){
@@ -52,7 +52,7 @@ public class DepartmentService {
 
         if(employeeEntity.getDept() != null){
             dto.setDeptNo(employeeEntity.getDept().getDeptno());
-            dto.setDeptName(employeeEntity.getDept().getDname());
+            dto.setDeptName(employeeEntity.getDept().getName());
             dto.setDeptLocation(employeeEntity.getDept().getLoc());
         }
 
@@ -72,7 +72,7 @@ public class DepartmentService {
             throw new ResourceNotFoundException("You can't pass an ID to create");
 
         DeptEntity deptEntity = new DeptEntity();
-        deptEntity.setDname(dept.getName());
+        deptEntity.setName(dept.getName());
         deptEntity.setLoc(dept.getLocation());
 
         DeptEntity saved = deptDAO.save(deptEntity);
@@ -103,7 +103,7 @@ public class DepartmentService {
                 .orElseThrow(() -> new ResourceNotFoundException("Dept with ID: " + id + " not found"));
 
         if(newDept.getName() != null)
-            dept.setDname(newDept.getName());
+            dept.setName(newDept.getName());
 
         if(newDept.getLocation() != null)
             dept.setLoc(newDept.getLocation());
