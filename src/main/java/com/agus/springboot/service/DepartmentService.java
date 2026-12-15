@@ -6,15 +6,16 @@ import com.agus.springboot.exceptions.ResourceNotFoundException;
 import com.agus.springboot.model.dao.IDeptDAO;
 import com.agus.springboot.model.entities.DeptEntity;
 import com.agus.springboot.model.entities.EmployeeEntity;
-import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Transactional(readOnly = true)
 @Service
 public class DepartmentService {
     @Autowired
@@ -66,6 +67,7 @@ public class DepartmentService {
                 .orElseThrow(()-> new ResourceNotFoundException("Department not found or is inactive with ID: " + id));
     }
 
+    @Transactional
     public DepartmentDTO saveDept(DepartmentDTO dept){
         // DTO --> Entity --> Return dto
         if(dept.getDeptNo() != null)
@@ -97,6 +99,7 @@ public class DepartmentService {
 
     }
 
+    @Transactional
     public DepartmentDTO updateDepartment(int id, DepartmentDTO newDept){
         DeptEntity dept = deptDAO.findById(id)
                 .filter(DeptEntity::getIsActive)

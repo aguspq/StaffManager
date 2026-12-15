@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+@Transactional(readOnly = true)
 @Service
 public class ProjectService {
     private static final int MAX_PROJECTS = 3;
@@ -33,6 +34,7 @@ public class ProjectService {
                 .map(projectMapper::toDto);
     }
 
+    @Transactional
     public ProjectDTO saveProject(ProjectDTO projectDTO){
         // DTO --> entity + save() --> return DTO
 
@@ -46,6 +48,7 @@ public class ProjectService {
         return projectMapper.toDto(projectDAO.save(project));
     }
 
+    @Transactional
     public ProjectDTO updateProject(ProjectDTO projectDTO, int id){
         ProjectEntity project = projectDAO.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Project with ID: " + id + " not found"));
@@ -56,6 +59,8 @@ public class ProjectService {
         return projectMapper.toDto(projectDAO.save(project));
 
     }
+
+    @Transactional
     public void deleteProject(int id){
         ProjectEntity project = projectDAO.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Project with ID: " + id + " not found"));
