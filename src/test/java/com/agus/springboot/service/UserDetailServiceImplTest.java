@@ -8,6 +8,7 @@ import com.agus.springboot.model.entities.security.RoleEnum;
 import com.agus.springboot.model.entities.security.UserEntity;
 import com.agus.springboot.service.impl.UserDetailServiceImpl;
 import com.agus.springboot.util.JwtUtils;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,13 +18,12 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.util.HashSet;
 import java.util.Optional;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -39,6 +39,11 @@ public class UserDetailServiceImplTest {
     PasswordEncoder passwordEncoder;
     @InjectMocks
     UserDetailServiceImpl userDetailServiceImpl;
+
+    @AfterEach
+    void tearDown(){
+        SecurityContextHolder.clearContext();
+    }
 
     @Test
     @DisplayName("SUCCESS - loadUserByUsername")

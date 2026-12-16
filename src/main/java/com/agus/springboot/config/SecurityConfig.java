@@ -1,7 +1,6 @@
 package com.agus.springboot.config;
 
 import com.agus.springboot.util.JwtTokenValidator;
-import com.agus.springboot.util.JwtUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;

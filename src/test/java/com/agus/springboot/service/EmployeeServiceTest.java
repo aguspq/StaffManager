@@ -56,7 +56,7 @@ class EmployeeServiceTest {
         emplDto.setEmpno(emplId);
         emplDto.setName(emplName);
 
-        Mockito.when(employeeDAO.findById(emplId)).thenReturn(Optional.of(dbEntity));
+        Mockito.when(employeeDAO.findWithDeptAndProjectsByEmpno(emplId)).thenReturn(Optional.of(dbEntity));
         Mockito.when(employeeMapper.toDto(dbEntity)).thenReturn(emplDto);
 
 //        act
@@ -68,7 +68,7 @@ class EmployeeServiceTest {
         assertEquals(emplName, savedEmployee.getName());
 
 //        verify
-        verify(employeeDAO, times(1)).findById(emplId);
+        verify(employeeDAO, times(1)).findWithDeptAndProjectsByEmpno(emplId);
         verify(employeeMapper, times(1)).toDto(dbEntity);
 
     }
@@ -78,14 +78,14 @@ class EmployeeServiceTest {
     void findEmployeeById_ShouldThrowException_WhenIdDoesNotExist(){
         int id = 99;
     //Arrange. DAO returns an empty object
-        Mockito.when(employeeDAO.findById(id)).thenReturn(Optional.empty());
+        Mockito.when(employeeDAO.findWithDeptAndProjectsByEmpno(id)).thenReturn(Optional.empty());
 
         // verify
         assertThrows(ResourceNotFoundException.class, () -> {
             employeeService.findEmployeeById(id);
         });
 
-        verify(employeeDAO, times(1)).findById(id);
+        verify(employeeDAO, times(1)).findWithDeptAndProjectsByEmpno(id);
 
     }
 

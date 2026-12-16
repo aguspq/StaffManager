@@ -1,15 +1,36 @@
 services:
   db:
-    image: postgres:15
-    container_name: staffmanager-db # Docker list name
+    image: postgres:15-alpine
+    container_name: staffmanager-db
     environment:
-      - POSTGRES_DB=employeeAPC2425  # DB Name
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgre
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "5432:5432"                 # [My pc port] : [docker pc's port]
-    volumes:                        # Docker local memory
+      - "5432:5432"
+    volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    image: staffmanager:local
+    container_name: staffmanager-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+    ports:
+      - "8080:8080"
 
 volumes:
   postgres_data:
