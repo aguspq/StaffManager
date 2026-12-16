@@ -50,10 +50,10 @@ public class JwtTokenValidator extends OncePerRequestFilter {
             }
         }
 
-        try {
+//        try {
             filterChain.doFilter(request, response);
-        }finally {
-            SecurityContextHolder.clearContext();
-        }
+//        }finally {
+//            SecurityContextHolder.clearContext();
+//        }
     }
 }
