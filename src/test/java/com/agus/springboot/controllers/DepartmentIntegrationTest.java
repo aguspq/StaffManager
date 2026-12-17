@@ -5,6 +5,7 @@ import com.agus.springboot.dto.AuthLoginRequest;
 import com.agus.springboot.dto.AuthResponse;
 import com.agus.springboot.dto.DepartmentDTO;
 import com.agus.springboot.model.dao.IDeptDAO;
+import com.agus.springboot.model.dao.IEmployeeDAO;
 import com.agus.springboot.model.dao.IRoleDAO;
 import com.agus.springboot.model.dao.IUserDAO;
 import com.agus.springboot.model.entities.DeptEntity;
@@ -46,9 +47,12 @@ class DepartmentIntegrationTest extends AbstractIntegrationTest {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private IEmployeeDAO employeeDAO;
 
     @BeforeEach
     void setUp() {
+        employeeDAO.deleteAll();
         deptDAO.deleteAll();
         userDAO.deleteAll();
 
